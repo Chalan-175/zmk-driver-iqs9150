@@ -961,6 +961,7 @@ static void iqs915x_configure_swipe_thresholds(const struct iqs915x_config *conf
 #include "iqs915x_fault_diagnostics.inc"
 
 #define IQS915X_DIAG_BASE_COUNT 3
+#define IQS915X_DIAG_ALP 4
 
 static void iqs915x_channels_cancel_pending(struct iqs915x_data *d) {
   if(atomic_cas(&d->channel_pending,1,0)) {
@@ -968,6 +969,8 @@ static void iqs915x_channels_cancel_pending(struct iqs915x_data *d) {
     if (atomic_get(&d->diagnostic_job) == IQS915X_DIAG_BASE_COUNT) {
       d->base_count.status = -ECANCELED;
       d->base_count.ended_ms = k_uptime_get_32();
+    } else if (atomic_get(&d->diagnostic_job) == IQS915X_DIAG_ALP) {
+      d->alp_capture.complete(-ECANCELED, 0);
     } else d->channel_snapshot.status=-ECANCELED;
     atomic_clear(&d->diagnostic_job);
     k_mutex_unlock(&d->channel_lock);
@@ -2944,6 +2947,7 @@ static void
 iqs915x_apply_pending_power_request(struct iqs915x_data *data);
 #include "iqs915x_channel_diagnostics.inc"
 #include "iqs915x_base_count.inc"
+#include "iqs915x_alp_capture.inc"
 
 /* ============================================================
  * メインスレッド
@@ -3038,6 +3042,8 @@ static void iqs915x_thread_main(void *p1, void *p2, void *p3)
     if (atomic_cas(&data->channel_pending, 1, 0)) {
       if (atomic_get(&data->diagnostic_job) == IQS915X_DIAG_BASE_COUNT)
         iqs915x_base_count_execute(data);
+      else if (atomic_get(&data->diagnostic_job) == IQS915X_DIAG_ALP)
+        iqs915x_alp_capture_execute(data);
       else if (atomic_get(&data->diagnostic_job)) iqs915x_diagnostic_execute(data);
       else iqs915x_channels_capture_pending(data);
       data->ati_assist_state = 0;

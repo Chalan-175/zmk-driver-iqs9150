@@ -29,6 +29,7 @@
 
 #include <iqs915x.h>
 #include <iqs915x_base_count.h>
+#include <iqs915x_alp_capture.h>
 #include <iqs915x_processing_math.h>
 #include "iqs915x_scroll_motion.h"
 #include "iqs915x_contacts_internal.h"
@@ -528,8 +529,9 @@ struct iqs915x_data
     atomic_t ati_error;
     atomic_t ati_sequence;
     atomic_t channel_pending, channel_running;
-    atomic_t diagnostic_job; /* 1 capture, 2 ATI then capture, 3 Base Count */
+    atomic_t diagnostic_job; /* 1 capture, 2 ATI then capture, 3 Base Count, 4 ALP */
     struct iqs915x_base_count base_count;
+    struct iqs915x_alp_capture_callbacks alp_capture;
     bool (*base_permitted)(void);
     atomic_t channel_auto_attempted;
     uint32_t channel_requested_generation;
