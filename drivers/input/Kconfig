@@ -1,0 +1,54 @@
+menuconfig INPUT_AZOTEQ_IQS915X
+    bool "Azoteq IQS9150/IQS9151 trackpads"
+    default y
+    depends on GPIO
+    depends on I2C
+    depends on INPUT
+    depends on DT_HAS_AZOTEQ_IQS915X_ENABLED
+    help
+      Enable driver for Azoteq IQS9150/IQS9151 trackpads.
+
+if INPUT_AZOTEQ_IQS915X
+
+config INPUT_AZOTEQ_IQS915X_INIT_PRIORITY
+    int "Azoteq IQS915x initialization priority"
+    default INPUT_INIT_PRIORITY
+    help
+      Driver initialization priority for the IQS915x driver.
+      Lower values initialize earlier.
+
+config INPUT_AZOTEQ_IQS915X_THREAD_STACK_SIZE
+    int "Azoteq IQS915x worker thread stack size"
+    default 2048
+    range 1024 4096
+    help
+      Stack size for the interrupt-driven IQS915x worker thread.
+
+config INPUT_AZOTEQ_IQS915X_THREAD_PRIORITY
+    int "Azoteq IQS915x worker thread priority"
+    default 6
+    range 0 15
+    help
+      Preemptive priority for the IQS915x worker. Keep its scheduling priority
+      below latency-sensitive Bluetooth and keyboard threads (Zephyr uses
+      larger numbers for lower priority).
+
+config INPUT_AZOTEQ_IQS915X_LOG_LEVEL
+    int "Log level for Azoteq IQS915x driver"
+    default 3
+    depends on LOG
+    help
+      Sets log level for IQS915x driver.
+      Levels: 0 (Off), 1 (Error), 2 (Warning), 3 (Info), 4 (Debug)
+
+config INPUT_AZOTEQ_IQS915X_COORD_LOG
+    bool "Log raw IQS915x absolute coordinates"
+    default n
+    depends on LOG
+    help
+      Emit one INFO log line per touched stream sample with raw FINGER1-4
+      absolute coordinates. This is intended for calibration data collection
+      and is too noisy for normal use.
+
+
+endif # INPUT_AZOTEQ_IQS915X
