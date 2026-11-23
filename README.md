@@ -84,7 +84,7 @@ python3 tests/init_data.py
 
 ## Acknowledgements
 
-- ZMK モジュールとしての出発点になった `zmk-driver-azoteq-iqs5xx` の作者・貢献者に感謝します。[フォーク時点の履歴](https://github.com/Chalan-175/zmk-driver-azoteq-iqs915x/commit/27321f0)
+- ZMK モジュールの土台となったフォーク元の作者、AYM1607 さんと貢献者の皆さんに感謝します。[AYM1607/zmk-driver-azoteq-iqs5xx](https://github.com/AYM1607/zmk-driver-azoteq-iqs5xx)
 - 慣性スクロールの実装を見直す際に参考にした `zmk-input-inertia` の作者、amgskobo さんに感謝します。[amgskobo/zmk-input-inertia](https://github.com/amgskobo/zmk-input-inertia)
 - センサーの仕様と設定には、Azoteq のデータシートと GUI の出力を参照しています。[IQS9150／IQS9151 データシート](https://www.azoteq.com/images/stories/pdf/IQS9150_IQS9151_datasheet.pdf)
 
