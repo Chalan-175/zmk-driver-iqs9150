@@ -2939,7 +2939,7 @@ static void iqs915x_apply_pending_power_request(struct iqs915x_data *data)
     return;
   }
   iqs915x_restore_mode(data);
-  LOG_INF("communication request generation=%u enabled=%u suspended=%u force=%u",
+  LOG_DBG("communication request generation=%u enabled=%u suspended=%u force=%u",
           generation, output, (unsigned int)atomic_get(&data->pm_suspended), data->power_force_comms);
 }
 
