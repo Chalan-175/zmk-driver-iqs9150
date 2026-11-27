@@ -1289,7 +1289,7 @@ static void iqs915x_mode_step(struct iqs915x_data *data)
         }
         iqs915x_complete_transition(data, 0);
       }
-      LOG_INF("communication config confirmed mode=%u event=%u enabled=%u cfg=0x%04x",
+      LOG_DBG("communication config confirmed mode=%u event=%u enabled=%u cfg=0x%04x",
               data->confirmed_mode, !!(value & IQS915X_EVENT_MODE),
               (unsigned int)atomic_get(&data->requested_enabled), value);
     }
@@ -1312,7 +1312,7 @@ static void iqs915x_mode_step(struct iqs915x_data *data)
       data->active_pending = false;
       data->lp2_pending = false;
       data->work_state = WORK_SET_EVENT_MODE;
-      LOG_INF("communication mode confirmed mode=%u output=%u info=0x%04x t=%lld",
+      LOG_DBG("communication mode confirmed mode=%u output=%u info=0x%04x t=%lld",
               data->confirmed_mode, data->relatch_target_enabled, value,
               (long long)k_uptime_get());
     }
